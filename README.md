@@ -61,6 +61,20 @@ rng_month = pd.date_range(date, periods=20, freq="ME")
 df = pd.DataFrame({"date1": rng_hr, "date2": rng_month})
 ```
 
+The helper functions that several recipes share, like the diagnostic plots or the
+functions that find the limits beyond which values are considered outliers, live in
+the `fe_utils` package at the root of this repository. The notebooks add the root of
+the repository to the path before importing from it:
+
+```
+import sys
+sys.path.append("..")
+
+from fe_utils import diagnostic_plots, find_limits
+```
+
+The tests for these utilities are in the `tests` folder and are run with `pytest tests`.
+
 **Following is what you need for this book:**
 If you're a machine learning or data science enthusiast who wants to learn more about feature engineering, data preprocessing, and how to optimize these tasks, this book is for you. If you already know the basics of feature engineering and are looking to learn more advanced methods to craft powerful features, this book will help you. You should have basic knowledge of Python programming and machine learning to get started.
 
